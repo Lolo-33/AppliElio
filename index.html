@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes Révisions · 4ᵉ</title>
+<meta name="theme-color" content="#C9B8F5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Révisions 4ᵉ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     PALETTE PASTEL + CLAYMORPHISME
+     ============================================================ */
+  :root{
+    --ink:#473F5C;            /* texte principal (contraste AA sur pastel) */
+    --ink-soft:#7C7392;       /* texte secondaire */
+    --ink-faint:#A79FBA;
+    --page1:#FBF4FB;
+    --page2:#F2F0FD;
+    --page3:#EAF6F3;
+    --radius:26px;
+    --radius-sm:16px;
+    --white:#FFFFFF;
+    --ease:cubic-bezier(.34,1.56,.64,1);
+
+    /* thème par défaut (lavande) */
+    --soft:#EAE5FB; --mid:#D3C8F6; --strong:#7B5FD6; --tint:#F5F2FE; --sh:#DAD0F6;
+  }
+  /* Déclinaisons pastel par matière / sous-matière */
+  [data-color="rose"]    { --soft:#FFE4EE; --mid:#FFC8DC; --strong:#DB5E92; --tint:#FFF5F9; --sh:#F8CBDB; }
+  [data-color="lavender"]{ --soft:#EAE5FB; --mid:#D3C8F6; --strong:#7B5FD6; --tint:#F5F2FE; --sh:#DAD0F6; }
+  [data-color="mint"]    { --soft:#D7F3E8; --mid:#AFE7D0; --strong:#2C9E77; --tint:#EEFBF6; --sh:#BFEBDA; }
+  [data-color="peach"]   { --soft:#FFE8D4; --mid:#FFCFA4; --strong:#CF7833; --tint:#FFF6EC; --sh:#F8D6B6; }
+  [data-color="sky"]     { --soft:#DCEFFB; --mid:#BBDFF6; --strong:#2A86C6; --tint:#EFF8FE; --sh:#C5E2F6; }
+  [data-color="lilac"]   { --soft:#F3E1F8; --mid:#E5C5F1; --strong:#A851C9; --tint:#FBF1FD; --sh:#E8CEF2; }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'Nunito', system-ui, sans-serif;
+    color:var(--ink);
+    min-height:100dvh;
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #FCEAF4 0%, transparent 60%),
+      radial-gradient(1000px 500px at -10% 110%, #E4F6EF 0%, transparent 55%),
+      linear-gradient(160deg, var(--page1), var(--page2) 55%, var(--page3));
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* bulles décoratives douces en fond */
+  .blob{ position:fixed; border-radius:50%; filter:blur(50px); opacity:.5; z-index:0; pointer-events:none; }
+  .blob.b1{ width:340px; height:340px; background:#FBD3E6; top:-90px; right:-60px; }
+  .blob.b2{ width:300px; height:300px; background:#CFE8FB; bottom:-100px; left:-70px; }
+  .blob.b3{ width:240px; height:240px; background:#D7F0E2; top:40%; right:-90px; }
+
+  h1,h2,h3{ font-family:'Baloo 2', cursive; font-weight:700; margin:0; line-height:1.15; }
+
+  .wrap{ position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:22px 20px 64px; }
+
+  /* ---------- BARRE DU HAUT ---------- */
+  .topbar{ display:flex; align-items:center; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:10px; margin-left:auto; color:var(--ink-soft); font-weight:700; }
+  .brand .spark{ width:34px; height:34px; border-radius:12px; display:grid; place-items:center;
+    background:linear-gradient(145deg,#fff,#F4E6FB); color:#9A6FD6;
+    box-shadow:4px 4px 10px #E4D7F1, -4px -4px 10px #ffffff; }
+  .brand b{ color:var(--ink); }
+
+  .iconbtn{
+    display:inline-flex; align-items:center; gap:9px; cursor:pointer;
+    font-family:'Baloo 2',cursive; font-weight:600; font-size:15px; color:var(--ink);
+    background:linear-gradient(145deg,#ffffff,#F1ECFA);
+    border:2px solid rgba(255,255,255,.8); border-radius:16px; padding:10px 16px 10px 13px;
+    box-shadow:5px 5px 14px #DfD7EC, -5px -5px 12px #ffffff;
+    transition:transform .18s var(--ease), box-shadow .18s ease;
+  }
+  .iconbtn:hover{ transform:translateY(-2px); }
+  .iconbtn:active{ transform:translateY(1px) scale(.98); box-shadow:3px 3px 8px #DfD7EC inset, -3px -3px 8px #ffffff inset; }
+  .iconbtn:focus-visible{ outline:3px solid #B79BEA; outline-offset:2px; }
+  .iconbtn svg{ width:19px; height:19px; }
+  .iconbtn.hidden{ display:none; }
+
+  /* ---------- FIL D'ARIANE ---------- */
+  .crumbs{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 2px; margin-bottom:22px; font-size:14px; }
+  .crumbs button{ border:none; background:transparent; cursor:pointer; color:var(--ink-soft);
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; padding:4px 8px; border-radius:9px;
+    transition:background .15s ease,color .15s ease; }
+  .crumbs button:hover{ background:rgba(255,255,255,.7); color:var(--ink); }
+  .crumbs button.here{ color:var(--strong); cursor:default; }
+  .crumbs button:focus-visible{ outline:2px solid #B79BEA; outline-offset:1px; }
+  .crumbs .sep{ width:15px; height:15px; color:var(--ink-faint); }
+
+  /* ---------- EN-TÊTE DE PAGE ---------- */
+  .hero{ display:flex; align-items:center; gap:18px; margin-bottom:26px; }
+  .hero .hicon{ flex:none; width:66px; height:66px; border-radius:20px; display:grid; place-items:center;
+    background:linear-gradient(145deg,#fff,var(--mid)); color:var(--strong);
+    box-shadow:7px 7px 16px var(--sh), -6px -6px 14px #ffffff; }
+  .hero .hicon svg{ width:34px; height:34px; }
+  .hero h1{ font-size:clamp(26px,5vw,38px); letter-spacing:.2px; }
+  .hero p{ margin:5px 0 0; color:var(--ink-soft); font-weight:600; font-size:15px; }
+
+  /* ---------- GRILLE DE CARTES ---------- */
+  .grid{ display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+  .grid.three{ grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+
+  .card{
+    position:relative; text-align:left; cursor:pointer; width:100%;
+    font-family:'Nunito',sans-serif; color:var(--ink);
+    background:linear-gradient(150deg, var(--tint), var(--soft));
+    border:3px solid rgba(255,255,255,.7); border-radius:var(--radius);
+    padding:22px 20px; display:flex; flex-direction:column; gap:14px;
+    box-shadow:9px 9px 22px var(--sh), -8px -8px 18px rgba(255,255,255,.9), inset 2px 2px 3px rgba(255,255,255,.55);
+    transition:transform .22s var(--ease), box-shadow .22s ease;
+  }
+  .card:hover{ transform:translateY(-5px); box-shadow:12px 14px 28px var(--sh), -8px -8px 18px rgba(255,255,255,.95); }
+  .card:active{ transform:translateY(-1px) scale(.99); }
+  .card:focus-visible{ outline:3px solid var(--strong); outline-offset:3px; }
+  .card .cbadge{ width:54px; height:54px; border-radius:17px; flex:none; display:grid; place-items:center;
+    color:var(--strong); background:linear-gradient(145deg,#ffffff,var(--mid));
+    box-shadow:5px 5px 12px var(--sh), -4px -4px 10px #ffffff; }
+  .card .cbadge svg{ width:28px; height:28px; }
+  .card .ctitle{ font-family:'Baloo 2',cursive; font-weight:700; font-size:20px; line-height:1.15; }
+  .card .csub{ color:var(--ink-soft); font-weight:600; font-size:13.5px; line-height:1.45; }
+  .card .cfoot{ margin-top:auto; display:flex; align-items:center; gap:7px; color:var(--strong); font-weight:800; font-size:13px; }
+  .card .cfoot .chev{ width:18px; height:18px; transition:transform .2s var(--ease); }
+  .card:hover .cfoot .chev{ transform:translateX(4px); }
+  .pill{ align-self:flex-start; font-size:11.5px; font-weight:800; letter-spacing:.3px; text-transform:uppercase;
+    color:var(--strong); background:rgba(255,255,255,.6); padding:4px 10px; border-radius:999px; }
+
+  /* ---------- SECTIONS PAR THÈME ---------- */
+  .theme-sec{ margin-bottom:26px; }
+  .theme-head{ display:flex; align-items:center; gap:12px; margin:0 2px 14px; }
+  .theme-head .num{ flex:none; width:34px; height:34px; border-radius:12px; display:grid; place-items:center;
+    font-family:'Baloo 2',cursive; font-weight:700; font-size:15px; color:#fff;
+    background:linear-gradient(145deg, var(--strong), var(--strong)); box-shadow:4px 4px 10px var(--sh); }
+  .theme-head h2{ font-size:18px; color:var(--ink); }
+  .theme-head .line{ flex:1; height:3px; border-radius:3px; background:linear-gradient(90deg,var(--mid),transparent); }
+
+  /* ---------- PAGE CHAPITRE ---------- */
+  .chip{ display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:12.5px;
+    color:var(--strong); background:rgba(255,255,255,.65); padding:6px 13px; border-radius:999px; margin-bottom:14px;
+    box-shadow:inset 2px 2px 4px rgba(255,255,255,.6); }
+  .chip svg{ width:14px; height:14px; }
+
+  .modules{ display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); margin-top:6px; }
+  .module{
+    background:linear-gradient(150deg,#ffffff, var(--tint));
+    border:3px solid rgba(255,255,255,.7); border-radius:var(--radius);
+    box-shadow:8px 8px 20px var(--sh), -7px -7px 16px rgba(255,255,255,.9); padding:20px; }
+  .module .mhead{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .module .mico{ width:44px; height:44px; border-radius:14px; flex:none; display:grid; place-items:center;
+    color:var(--strong); background:linear-gradient(145deg,#fff,var(--mid));
+    box-shadow:4px 4px 10px var(--sh), -3px -3px 8px #fff; }
+  .module .mico svg{ width:22px; height:22px; }
+  .module h3{ font-size:17px; }
+  .module .mtag{ font-size:12px; font-weight:700; color:var(--ink-faint); }
+
+  /* état vide = emplacement de contenu */
+  .empty{ border:2.5px dashed var(--mid); border-radius:var(--radius-sm); padding:18px; text-align:center;
+    color:var(--ink-soft); font-weight:600; font-size:13.5px; line-height:1.5;
+    background:rgba(255,255,255,.4); }
+  .empty .plus{ width:34px; height:34px; margin:0 auto 8px; border-radius:50%; display:grid; place-items:center;
+    color:var(--strong); background:linear-gradient(145deg,#fff,var(--mid)); box-shadow:3px 3px 8px var(--sh); }
+  .empty .plus svg{ width:18px; height:18px; }
+
+  /* contenu réel (fiche, points clés, qcm) */
+  .keylist{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .keylist li{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; font-weight:600; }
+  .keylist .dot{ flex:none; width:20px; height:20px; margin-top:1px; border-radius:7px; display:grid; place-items:center;
+    color:var(--strong); background:var(--soft); }
+  .keylist .dot svg{ width:13px; height:13px; }
+  .fiche-p{ font-size:14px; line-height:1.65; font-weight:600; color:var(--ink); margin:0; }
+
+  /* module pleine largeur (fiche de cours détaillée) */
+  .module-wide{ grid-column:1 / -1; }
+  .fiche-content{ max-width:840px; font-size:14.5px; line-height:1.66; font-weight:600; color:var(--ink); }
+  .fiche-content h4{ font-family:'Baloo 2',cursive; font-weight:700; font-size:18px; color:var(--strong);
+    margin:20px 0 9px; padding:4px 0 4px 13px; border-left:5px solid var(--mid); }
+  .fiche-content h4:first-child{ margin-top:2px; }
+  .fiche-content h5{ font-family:'Baloo 2',cursive; font-weight:600; font-size:15.5px; color:var(--ink); margin:15px 0 6px; }
+  .fiche-content h6{ font-family:'Baloo 2',cursive; font-weight:600; font-size:14px; color:var(--strong); margin:12px 0 4px; }
+  .fiche-content p{ margin:6px 0 9px; }
+  .fiche-content ul{ margin:6px 0 13px; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .fiche-content ul li{ position:relative; padding-left:24px; }
+  .fiche-content ul li::before{ content:''; position:absolute; left:5px; top:8px; width:9px; height:9px;
+    border-radius:50%; background:var(--strong); box-shadow:0 0 0 4px var(--soft); }
+  .fiche-content strong{ color:var(--ink); font-weight:800; }
+  .fiche-content img{ display:block; max-width:100%; height:auto; margin:0 auto 14px; border-radius:10px;
+    box-shadow:0 5px 16px rgba(71,63,92,.18); border:1px solid #eee; }
+  /* blocs de leçon (maths : définitions, propriétés, exemples) */
+  .fiche-content .mblock{ background:var(--soft); border-radius:14px; padding:11px 16px 13px; margin:0 0 13px;
+    font-size:14.5px; line-height:1.6; }
+  .fiche-content .mblock p{ margin:6px 0 0; }
+  .fiche-content .tag{ display:inline-block; font-family:'Baloo 2',cursive; font-weight:700; font-size:11.5px;
+    letter-spacing:.4px; text-transform:uppercase; color:#fff; background:var(--strong); padding:3px 12px;
+    border-radius:999px; margin:0 9px 5px 0; }
+  .fiche-content .tag.soft{ color:var(--strong); background:rgba(255,255,255,.8); }
+  .fiche-content .eq{ font-family:ui-monospace,Consolas,monospace; font-size:15px; background:#fff; border-radius:9px;
+    padding:8px 14px; margin:8px 0; text-align:center; box-shadow:0 2px 7px rgba(71,63,92,.09); overflow:hidden; }
+  .fiche-content .eq .st{ float:right; color:var(--strong); font-weight:700; font-family:'Baloo 2',cursive; }
+  /* calcul aligné : les « = » se superposent verticalement */
+  .fiche-content .calc{ font-family:ui-monospace,Consolas,monospace; font-size:15px; background:#fff; border-radius:9px;
+    padding:12px 16px; margin:8px 0; box-shadow:0 2px 7px rgba(71,63,92,.09);
+    display:grid; grid-template-columns:1fr auto 1fr auto; align-items:center; row-gap:8px; column-gap:8px; }
+  .fiche-content .calc .l{ text-align:right; white-space:nowrap; }
+  .fiche-content .calc .o{ text-align:center; }
+  .fiche-content .calc .r{ text-align:left; white-space:nowrap; }
+  .fiche-content .calc .st{ text-align:right; min-width:16px; color:var(--strong); font-family:'Baloo 2',cursive; font-weight:700; }
+  /* fractions empilées (numérateur / dénominateur) */
+  .fiche-content .fr{ display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; line-height:1.18; }
+  .fiche-content .fr>span:first-child{ border-bottom:1.6px solid currentColor; padding:0 6px; }
+  .fiche-content .fr>span:last-child{ padding:0 6px; }
+  /* figures géométriques (SVG) */
+  .fiche-content .fig{ display:block; margin:6px auto 12px; width:100%; max-width:300px; height:auto; }
+  .fiche-content ol{ margin:8px 0 2px; padding-left:22px; }
+  .fiche-content ol li{ margin:0 0 5px; line-height:1.55; }
+  .fiche-q, .fiche-note{ border-radius:14px; padding:12px 16px; margin:2px 0 16px; font-weight:600; font-size:14px;
+    line-height:1.55; background:var(--soft); box-shadow:inset 2px 2px 5px rgba(255,255,255,.6); }
+  .fiche-note{ margin:18px 0 0; }
+  .fiche-q strong, .fiche-note strong{ color:var(--strong); font-weight:800; }
+
+  /* glossaire de vocabulaire (Points clés) — en colonnes sur grand écran */
+  .glossary{ margin:0; column-width:300px; column-gap:30px; }
+  .gloss{ break-inside:avoid; -webkit-column-break-inside:avoid; margin:0 0 13px; padding:2px 0 2px 14px;
+    border-left:3px solid var(--mid); }
+  .gloss dt{ font-family:'Baloo 2',cursive; font-weight:700; color:var(--strong); font-size:14.5px; }
+  .gloss dd{ margin:3px 0 0; font-size:13.5px; line-height:1.5; font-weight:600; color:var(--ink); }
+
+  /* liste de documents complémentaires (Doc supp) */
+  .doclist{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .doclist a{ display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); font-weight:700;
+    font-size:13.5px; background:rgba(255,255,255,.7); border:2px solid transparent; border-radius:13px; padding:10px 12px;
+    transition:transform .14s var(--ease), border-color .15s; }
+  .doclist a:hover{ transform:translateX(3px); border-color:var(--mid); }
+  .doclist a:focus-visible{ outline:2px solid var(--strong); outline-offset:1px; }
+  .doclist .dico{ flex:none; width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+    color:var(--strong); background:var(--soft); }
+  .doclist .dico svg{ width:17px; height:17px; }
+  .doclist .dtxt{ flex:1; }
+  .doclist .dtxt em{ display:block; font-style:normal; font-weight:600; font-size:12px; color:var(--ink-soft); margin-top:1px; }
+  .doclist .chev{ width:17px; height:17px; flex:none; color:var(--strong); }
+
+  /* QCM */
+  .qcm-q{ margin-bottom:16px; }
+  .qcm-q:last-of-type{ margin-bottom:8px; }
+  .qcm-q .q{ font-weight:800; font-size:14.5px; margin-bottom:10px; }
+  .qcm-q .q .qn{ color:var(--strong); }
+  .opts{ display:flex; flex-direction:column; gap:8px; }
+  .opt{ text-align:left; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700; font-size:13.5px; color:var(--ink);
+    background:rgba(255,255,255,.7); border:2px solid transparent; border-radius:13px; padding:10px 14px;
+    display:flex; align-items:center; gap:10px; transition:transform .14s var(--ease), border-color .15s, background .15s; }
+  .opt:hover:not(:disabled){ transform:translateX(3px); border-color:var(--mid); }
+  .opt:focus-visible{ outline:2px solid var(--strong); outline-offset:1px; }
+  .opt .mk{ width:20px; height:20px; flex:none; border-radius:50%; border:2px solid var(--mid); display:grid; place-items:center; }
+  .opt .mk svg{ width:13px; height:13px; opacity:0; }
+  .opt.good{ background:#DBF3E8; border-color:#62C39A; color:#1E7A57; }
+  .opt.good .mk{ border-color:#2C9E77; background:#2C9E77; }
+  .opt.good .mk svg{ opacity:1; color:#fff; }
+  .opt.bad{ background:#FDE3E9; border-color:#EE93A8; color:#B33A57; }
+  .opt.bad .mk{ border-color:#DB5E92; }
+  .opt:disabled{ cursor:default; }
+  .qcm-score{ margin-top:12px; font-family:'Baloo 2',cursive; font-weight:700; font-size:15px; color:var(--strong);
+    display:none; align-items:center; gap:8px; }
+  .qcm-score.show{ display:flex; }
+
+  .keyhint{ margin:22px 2px 0; font-size:12px; font-weight:600; color:var(--ink-faint); }
+  .keyhint code{ font-family:ui-monospace,Menlo,Consolas,monospace; background:rgba(255,255,255,.6);
+    padding:2px 7px; border-radius:7px; color:var(--strong); font-weight:700; }
+
+  .footer{ text-align:center; margin-top:40px; color:var(--ink-faint); font-size:12.5px; font-weight:700; }
+
+  /* ---------- LECTEUR DE DOCUMENT INTÉGRÉ ---------- */
+  .pdfmodal{ position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px;
+    background:rgba(71,63,92,.5); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); animation:fadeIn .2s ease; }
+  .pdfmodal[hidden]{ display:none; }
+  @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+  .pdfmodal-box{ width:min(980px,100%); height:min(90vh,100%); background:#fff; border-radius:22px; overflow:hidden;
+    display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(71,63,92,.45); border:3px solid rgba(255,255,255,.7); }
+  .pdfmodal-head{ display:flex; align-items:center; gap:12px; padding:11px 12px 11px 16px;
+    background:linear-gradient(145deg,#ffffff,#F4EEFB); border-bottom:2px solid #EEE8F8; }
+  .pdfmodal-head .ptitle{ flex:1; font-family:'Baloo 2',cursive; font-weight:700; font-size:15px; color:var(--ink);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pdfpages{ flex:1; overflow:auto; background:#e9e6f1; padding:16px; display:flex; flex-direction:column;
+    gap:14px; align-items:center; }
+  .pdfpages img{ width:100%; max-width:780px; height:auto; border-radius:8px; background:#fff;
+    box-shadow:0 6px 18px rgba(71,63,92,.22); }
+  .pdfpages:focus-visible{ outline:none; }
+  #pdfDownload{ text-decoration:none; }
+
+  /* ---------- ANIMATIONS DE NAVIGATION ---------- */
+  @keyframes inFwd{ from{ opacity:0; transform:translateX(26px); } to{ opacity:1; transform:none; } }
+  @keyframes inBack{ from{ opacity:0; transform:translateX(-26px); } to{ opacity:1; transform:none; } }
+  .view.anim-fwd{ animation:inFwd .32s var(--ease); }
+  .view.anim-back{ animation:inBack .32s var(--ease); }
+  .grid .card{ animation:rise .4s var(--ease) backwards; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+  @media (max-width:560px){
+    .wrap{ padding:16px 14px 50px; }
+    .hero .hicon{ width:56px; height:56px; }
+    .brand span{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <button id="backBtn" class="iconbtn hidden" aria-label="Retour à la page précédente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        Retour
+      </button>
+      <button id="homeBtn" class="iconbtn hidden" aria-label="Revenir à l'accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Accueil
+      </button>
+      <div class="brand"><span>Mes Révisions</span>
+        <span class="spark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg>
+        </span>
+        <b>4ᵉ</b>
+      </div>
+    </div>
+
+    <nav id="crumbs" class="crumbs" aria-label="Fil d'Ariane"></nav>
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <p class="footer">Bon courage pour tes révisions · Classe de 4ᵉ</p>
+  </div>
+
+  <!-- Lecteur de document intégré (s'ouvre dans l'app, aucun nouvel onglet) -->
+  <div id="pdfModal" class="pdfmodal" hidden>
+    <div class="pdfmodal-box">
+      <div class="pdfmodal-head">
+        <span class="ptitle" id="pdfModalTitle">Document</span>
+        <a id="pdfDownload" class="iconbtn" download="document.pdf" aria-label="Télécharger le document">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+          Télécharger
+        </a>
+        <button id="pdfClose" class="iconbtn" aria-label="Fermer le document">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          Fermer
+        </button>
+      </div>
+      <div id="pdfPages" class="pdfpages" tabindex="0"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================
+   1) ICÔNES (SVG en ligne — aucun emoji)
+   ============================================================ */
+const ICN = {
+  book:'<path d="M4 5a2 2 0 0 1 2-2h11v16H6a2 2 0 0 0-2 2z"/><path d="M17 3v16"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2M11 11h2M14 11h2M8 14h2M11 14h2M14 14h2M8 17h2M11 17h5"/>',
+  scroll:'<path d="M6 4h11a2 2 0 0 1 2 2v11a3 3 0 0 0 3 3H8a3 3 0 0 1-3-3V6"/><path d="M5 6a2 2 0 1 1 4 0v0"/><path d="M9 9h7M9 13h5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  scales:'<path d="M12 4v16M7 20h10"/><path d="M5 7h14M9 5l-4 9a3 3 0 0 0 6 0L7 7M15 5l4 9a3 3 0 0 1-6 0l4-7"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
+  star:'<path d="M12 4l2.2 5.5L20 10l-4.5 3.6L17 20l-5-3.4L7 20l1.5-6.4L4 10l5.8-.5z"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.2 9.5a2.8 2.8 0 0 1 5.3 1c0 1.8-2.5 2-2.5 3.5"/><path d="M12 17.5h.01"/>',
+  cards:'<rect x="3" y="6" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v9"/>',
+  pencil:'<path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13 6l4 4"/>',
+  attach:'<path d="M21.4 11l-9.2 9.2a5 5 0 0 1-7.1-7.1l9.2-9.2a3 3 0 0 1 4.3 4.3l-9.2 9.2a1 1 0 0 1-1.5-1.5l8.5-8.5"/>',
+  check:'<path d="M5 12l4 4 10-10"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  spark:'<path d="M12 3l1.5 5L18 9.5 13.5 11 12 16l-1.5-5L6 9.5 10.5 8z"/>'
+};
+function svg(name, sw){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||1.9)+'" stroke-linecap="round" stroke-linejoin="round">'+ICN[name]+'</svg>'; }
+
+/* ============================================================
+   DOCUMENTS PDF INTÉGRÉS (base64) — l'app reste un seul fichier,
+   ouvrable par double-clic et déplaçable sans rien casser.
+   Référence depuis CONTENU : docs:[{ label, note, pdf:'<clé>' }]
+   ============================================================ */
+var DOCS_DATA = {"julienne":{"pages":["docs/julienne-1.jpg","docs/julienne-2.jpg","docs/julienne-3.jpg","docs/julienne-4.jpg","docs/julienne-5.jpg","docs/julienne-6.jpg"],"pdf":"docs/julienne.pdf"}};
+function openPdf(id, label){
+  var doc = DOCS_DATA[id];
+  if(!doc){ alert('Document indisponible.'); return; }
+  // Affichage : les pages sont des images (rendu garanti partout, jamais de noir)
+  var pages = doc.pages || [];
+  var cont = document.getElementById('pdfPages');
+  cont.innerHTML = pages.map(function(p, i){
+    return '<img alt="Page '+(i+1)+'" loading="lazy" src="'+p+'">';
+  }).join('') || '<p style="color:#7C7392;font-weight:600">Document indisponible.</p>';
+  cont.scrollTop = 0;
+  document.getElementById('pdfModalTitle').textContent = label || 'Document';
+  // Téléchargement : le PDF original
+  var dl = document.getElementById('pdfDownload');
+  if(doc.pdf){
+    dl.href = doc.pdf;
+    dl.download = (label || 'document').replace(/[^\w \-éèàùç]+/gi,'').trim().slice(0,60) + '.pdf';
+    dl.style.display = '';
+  } else { dl.style.display = 'none'; }
+  document.getElementById('pdfModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closePdf(){
+  var modal = document.getElementById('pdfModal');
+  if(modal.hidden) return;
+  modal.hidden = true;
+  document.getElementById('pdfPages').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.getElementById('pdfClose').onclick = closePdf;
+document.getElementById('pdfModal').addEventListener('click', function(e){ if(e.target.id === 'pdfModal') closePdf(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePdf(); });
+
+/* ============================================================
+   2) DONNÉES — arborescence des matières
+      (Chaque chapitre est une "feuille" prête à recevoir du
+       contenu : voir l'objet CONTENU plus bas.)
+   ============================================================ */
+const TREE = {
+  id:'home', title:'Accueil',
+  children:[
+    /* ---------------- FRANÇAIS ---------------- */
+    { id:'francais', title:'Français', color:'rose', icon:'book',
+      tagline:'Lecture, écriture & étude de la langue',
+      groups:[
+        { title:'Se chercher, se construire — Dire l’amour',
+          items:[ {title:'La poésie lyrique amoureuse'}, {title:'L’expression des sentiments (théâtre & roman)'} ] },
+        { title:'Vivre en société — Confrontations de valeurs',
+          items:[ {title:'Le théâtre du XVIIᵉ siècle (Molière)'}, {title:'Héros, personnages et valeurs'} ] },
+        { title:'Regarder le monde — La fiction pour interroger le réel',
+          items:[ {title:'Le récit réaliste (XIXᵉ siècle)'}, {title:'Nouvelles réalistes et fantastiques'} ] },
+        { title:'Agir dans la cité — Informer, s’informer, déformer ?',
+          items:[ {title:'La presse et les médias'}, {title:'L’information à l’ère du numérique'} ] },
+        { title:'Étude de la langue',
+          items:[ {title:'Classes et fonctions grammaticales'}, {title:'Conjugaison : les temps du récit'}, {title:'Orthographe & accords'} ] },
+      ] },
+
+    /* ---------------- HISTOIRE-GÉO-EMC ---------------- */
+    { id:'hge', title:'Histoire-Géo-EMC', color:'lavender', icon:'compass',
+      tagline:'Comprendre le monde d’hier et d’aujourd’hui',
+      children:[
+        { id:'histoire', title:'Histoire', color:'peach', icon:'scroll',
+          tagline:'Du XVIIIᵉ au XIXᵉ siècle',
+          groups:[
+            { title:'Thème 1 : Le XVIIIᵉ siècle, expansions, Lumières et révolutions',
+              items:[
+                {title:'Bourgeoisies marchandes, négoces internationaux, traites négrières et esclavage'},
+                {title:'L’Europe des Lumières'},
+                {title:'La Révolution française et l’Empire'} ] },
+            { title:'Thème 2 : L’Europe et le monde au XIXᵉ siècle',
+              items:[
+                {title:'L’Europe de la révolution industrielle'},
+                {title:'Conquêtes et sociétés coloniales'} ] },
+            { title:'Thème 3 : Société, culture et politique dans la France du XIXᵉ siècle',
+              items:[
+                {title:'Une difficile conquête : voter de 1815 à 1870'},
+                {title:'La Troisième République'},
+                {title:'Conditions féminines'} ] },
+          ] },
+        { id:'geographie', title:'Géographie', color:'sky', icon:'globe',
+          tagline:'Villes, mobilités & mondialisation',
+          groups:[
+            { title:'Thème 1 : L’urbanisation du monde',
+              items:[
+                {title:'Espaces et paysages de l’urbanisation'},
+                {title:'Des villes inégalement connectées'} ] },
+            { title:'Thème 2 : Les mobilités humaines transnationales',
+              items:[
+                {title:'Les migrations internationales'},
+                {title:'Le tourisme et ses espaces'} ] },
+            { title:'Thème 3 : Des espaces transformés par la mondialisation',
+              items:[
+                {title:'Mers et océans : un monde maritimisé'},
+                {title:'L’adaptation du territoire des États-Unis à la mondialisation'},
+                {title:'Les dynamiques d’un grand ensemble géographique africain'} ] },
+          ] },
+        { id:'emc', title:'EMC', color:'lilac', icon:'scales',
+          tagline:'Devenir un citoyen éclairé',
+          groups:[
+            { title:'Liberté, droit et justice',
+              items:[ {title:'Les libertés fondamentales'}, {title:'La justice en France'} ] },
+            { title:'Égalité et lutte contre les discriminations',
+              items:[ {title:'L’égalité entre les femmes et les hommes'}, {title:'Lutter contre les discriminations'} ] },
+            { title:'Le citoyen et le numérique',
+              items:[ {title:'Internet, réseaux sociaux et droit'}, {title:'Identité numérique et e-réputation'} ] },
+          ] },
+      ] },
+
+    /* ---------------- MATHS ---------------- */
+    { id:'maths', title:'Maths', color:'mint', icon:'calc',
+      tagline:'Nombres, calcul, géométrie & données',
+      groups:[
+        { title:'Nombres et calculs',
+          items:[ {title:'Les nombres relatifs'}, {title:'Fractions & opérations'}, {title:'Les puissances'}, {title:'Calcul littéral & développement'}, {title:'Équations'} ] },
+        { title:'Organisation et gestion de données',
+          items:[ {title:'Proportionnalité'}, {title:'Statistiques'}, {title:'Probabilités'} ] },
+        { title:'Grandeurs et mesures',
+          items:[ {title:'Vitesse & grandeurs composées'}, {title:'Aires et volumes'} ] },
+        { title:'Espace et géométrie',
+          items:[ {title:'Le théorème de Pythagore'}, {title:'Le théorème de Thalès'}, {title:'Cosinus dans le triangle rectangle'}, {title:'Translations & symétries'} ] },
+      ] },
+  ]
+};
+
+/* ============================================================
+   3) CONTENU DE RÉVISION (à compléter plus tard)
+      Clé = identifiant du chapitre (généré à partir du titre).
+      Pour ajouter une fiche / un QCM, ajoute une entrée ici.
+      Exemple complet fourni : « L’Europe des Lumières ».
+   ============================================================ */
+const CONTENU = {
+  'leurope-des-lumieres':{
+    fiche:'Au XVIIIᵉ siècle, des philosophes (Voltaire, Montesquieu, Rousseau, Diderot) défendent la raison, la liberté et la tolérance. Ils critiquent la monarchie absolue et les inégalités. Leurs idées circulent grâce aux salons, aux cafés et à l’Encyclopédie.',
+    points:[
+      'Les Lumières placent la raison au-dessus des croyances et des traditions.',
+      'Montesquieu propose la séparation des pouvoirs (De l’esprit des lois, 1748).',
+      'L’Encyclopédie de Diderot et d’Alembert diffuse le savoir.',
+      'Ces idées préparent la Révolution française de 1789.'
+    ],
+    qcm:[
+      { q:'Quel philosophe défend la séparation des pouvoirs ?',
+        options:['Montesquieu','Newton','Louis XIV'], answer:0 },
+      { q:'Quelle grande œuvre diffuse le savoir des Lumières ?',
+        options:['La Bible','L’Encyclopédie','Le Code civil'], answer:1 },
+      { q:'Quelle valeur est au cœur de la pensée des Lumières ?',
+        options:['L’obéissance absolue','La raison','Le secret'], answer:1 },
+    ]
+  },
+
+  /* === Histoire · Thème 2 — Conquêtes et sociétés coloniales === */
+  'conquetes-et-societes-coloniales':{
+    fiche:`
+      <div class="fiche-q"><strong>Problématique —</strong> Comment les Européens imposent-ils leur domination aux colonies d’Afrique et d’Asie ?</div>
+
+      <h4>I. Les motivations et la formation des empires</h4>
+
+      <h5>A) Pourquoi les Européens colonisent-ils ?</h5>
+      <p>Au XIXᵉ siècle, les puissances européennes se lancent à la conquête du monde pour <strong>trois raisons</strong> :</p>
+      <ul>
+        <li><strong>Économiques :</strong> trouver des matières premières (charbon, coton) pour leurs usines en pleine industrialisation.</li>
+        <li><strong>Démographiques :</strong> permettre à une population européenne en forte croissance d’émigrer (ex. : en Algérie, colonisée dès 1830).</li>
+        <li><strong>Idéologiques (et racistes) :</strong> les Européens se croient supérieurs et prétendent vouloir « civiliser » les autres peuples.</li>
+      </ul>
+
+      <h5>B) La course aux colonies</h5>
+      <p>Entre <strong>1870 et 1914</strong>, les États européens entrent en rivalité pour posséder le plus grand empire.</p>
+      <ul>
+        <li>Le <strong>Royaume-Uni</strong> possède l’empire le plus vaste (ex. : l’Inde).</li>
+        <li>La <strong>France</strong> possède le deuxième empire (ex. : l’Indochine, le Maroc).</li>
+      </ul>
+
+      <h4>II. Une domination totale des sociétés colonisées</h4>
+
+      <h5>A) Des territoires dominés et exploités</h5>
+      <p>La <strong>métropole</strong> (le pays colonisateur) impose sa domination de deux manières :</p>
+      <ul>
+        <li><strong>La colonie d’exploitation :</strong> le but est uniquement de piller les ressources (sucre, café) grâce à de nouvelles infrastructures (ports, voies ferrées).</li>
+        <li><strong>La colonie de peuplement :</strong> des Européens (les colons) s’y installent définitivement (ex. : l’Algérie, qui devient un département français).</li>
+      </ul>
+
+      <h5>B) Des populations soumises</h5>
+      <p>Les pays européens pratiquent l’<strong>impérialisme</strong> (une domination totale) :</p>
+      <ul>
+        <li><strong>Inégalités :</strong> en Algérie, le <strong>Code de l’indigénat</strong> donne un statut inférieur aux populations autochtones (pas de droits politiques, punitions sévères).</li>
+        <li><strong>Culture :</strong> les <strong>missionnaires</strong> chrétiens forcent les populations à se convertir.</li>
+      </ul>
+
+      <h5>C) Des résistances</h5>
+      <p>Partout, les populations locales tentent de se révolter contre l’armée coloniale, mais ces révoltes sont violemment réprimées par les Européens, qui disposent d’armes plus modernes.</p>
+
+      <div class="fiche-note"><strong>Repère —</strong> En 1848, l’esclavage est aboli sous la IIᵉ République (Victor Schœlcher).</div>
+    `
+  },
+
+  /* === Histoire · Thème 2 — L’Europe de la révolution industrielle === */
+  'leurope-de-la-revolution-industrielle':{
+    fiche:`
+      <div class="fiche-q"><strong>Problématique —</strong> Comment les sociétés européennes sont-elles bouleversées au temps de la « révolution industrielle » ?</div>
+
+      <h4>I. L’industrialisation en Europe</h4>
+
+      <h5>1) Définition</h5>
+      <p>L’<strong>industrialisation</strong>, née à la fin du XVIIIᵉ siècle, est le passage d’un mode de production fondé sur l’<strong>artisanat</strong> à un mode de production basé sur les <strong>machines</strong> (la production industrielle) → produire plus vite et en plus grande quantité.</p>
+
+      <h5>2) Une expansion à toute l’Europe</h5>
+      <p>Le phénomène naît en <strong>Angleterre</strong> avec l’invention de la <strong>machine à vapeur</strong> par <strong>James Watt</strong> en <strong>1769</strong>, puis se répand en Europe. Les espaces industriels se concentrent dans les « <strong>pays noirs</strong> » (les bassins miniers de charbon) et les villes deviennent les moteurs de l’industrialisation.</p>
+
+      <h5>3) Étude de cas : les usines Krupp à Essen</h5>
+      <p>Étude de cas vue en classe : les usines <strong>Krupp</strong>, à Essen, un immense complexe sidérurgique allemand (charbon, acier, armement), symbole de la puissance industrielle du XIXᵉ siècle.</p>
+
+      <h4>II. Les transformations liées à l’industrialisation</h4>
+
+      <h5>1) Urbanisation et transports</h5>
+      <ul>
+        <li><strong>Villes et campagnes :</strong> la mécanisation agricole réduit le besoin de main-d’œuvre, ce qui provoque un <strong>exode rural</strong> massif vers les villes, qui s’étendent (banlieues ouvrières, gares, usines).</li>
+        <li><strong>Révolution des transports :</strong> le <strong>chemin de fer</strong> et le navire à vapeur accélèrent les échanges et font baisser les coûts. C’est le début de la <strong>mondialisation</strong> (ex. : le canal de Suez).</li>
+      </ul>
+
+      <h5>2) Le capitalisme industriel</h5>
+      <ul>
+        <li>Les secteurs moteurs sont le <strong>textile</strong> et la <strong>sidérurgie</strong>.</li>
+        <li><strong>Financement :</strong> développement des <strong>banques</strong> et des <strong>sociétés par actions</strong> pour réunir le capital nécessaire aux usines.</li>
+      </ul>
+
+      <h4>III. Une société en mutation</h4>
+
+      <h5>1) La question sociale</h5>
+      <ul>
+        <li><strong>Le prolétariat :</strong> apparition des <strong>ouvriers</strong>, qui ne possèdent que leur force de travail. Conditions de vie précaires (bas salaires, logements insalubres).</li>
+        <li><strong>Les luttes :</strong> naissance du <strong>syndicalisme</strong> (1884 en France) et obtention du <strong>droit de grève</strong> (1864) pour améliorer les lois sociales.</li>
+        <li>Les <strong>patrons</strong> des usines sont issus de la <strong>bourgeoisie</strong>.</li>
+      </ul>
+
+      <h5>2) De nouvelles idéologies</h5>
+      <ul>
+        <li><strong>Libéralisme :</strong> liberté totale d’entreprendre ; l’État ne doit pas intervenir.</li>
+        <li><strong>Socialisme / marxisme :</strong> (Marx et Engels) veut abolir le capitalisme par la <strong>lutte des classes</strong> afin de créer une société égalitaire (le <strong>communisme</strong>).</li>
+      </ul>
+
+      <h4>IV. L’Europe des peuples et l’émigration</h4>
+      <ul>
+        <li><strong>Émigration massive :</strong> 60 millions d’Européens (Italiens, Irlandais…) fuient la misère ou les persécutions vers les « pays neufs » (les États-Unis).</li>
+        <li><strong>Le Printemps des peuples (1848) :</strong> une vague de révolutions en Europe. Les peuples réclament des libertés (<strong>libéralisme</strong>) et la création d’<strong>États-nations</strong> (<strong>nationalisme</strong>), contestant les frontières de l’époque.</li>
+      </ul>
+
+      <div class="fiche-note"><strong>Repère — dates clés :</strong> 1769 machine à vapeur (J. Watt) · 1848 Printemps des peuples · 1864 droit de grève · 1884 syndicalisme (France).</div>
+    `
+  },
+
+  /* === Géographie · Thème 1 — Espaces et paysages de l’urbanisation === */
+  'espaces-et-paysages-de-lurbanisation':{
+    fiche:`
+      <div class="fiche-q"><strong>Problématique —</strong> Quels sont les principaux espaces et paysages urbains dans le monde ?</div>
+
+      <h4>I. La mondialisation et l’urbanisation du monde</h4>
+      <p>La <strong>mondialisation</strong> met en relation les territoires à l’échelle planétaire (échanges de marchandises, d’informations, de capitaux). Les <strong>villes</strong> jouent un rôle central dans ces échanges.</p>
+      <p>Aujourd’hui, plus de <strong>55 %</strong> de la population mondiale vit en ville (ONU), et cette part continue d’augmenter : on parle d’<strong>urbanisation du monde</strong>.</p>
+      <p>Cependant, la croissance urbaine est <strong>inégale</strong> :</p>
+      <ul>
+        <li>faible ou stabilisée dans les <strong>pays développés</strong> ;</li>
+        <li>très rapide dans les <strong>pays en développement</strong>, surtout en Afrique et en Asie, où apparaissent de grandes <strong>métropoles</strong> et des <strong>mégapoles</strong>.</li>
+      </ul>
+      <p>Cette croissance entraîne un <strong>étalement urbain</strong> : la ville s’étend sur les campagnes voisines et crée des <strong>espaces périphériques</strong> de plus en plus vastes.</p>
+
+      <h4>II. Les paysages urbains : centres et périphéries</h4>
+
+      <h5>A. Les centres urbains</h5>
+      <p>Le <strong>centre-ville</strong> concentre :</p>
+      <ul>
+        <li>les <strong>fonctions de commandement</strong> (sièges d’entreprises, administrations) ;</li>
+        <li>les commerces et les services ;</li>
+        <li>parfois les monuments historiques.</li>
+      </ul>
+      <p>Dans les grandes villes, le <strong>quartier d’affaires</strong> (ou <strong>CBD</strong>) se caractérise par des immeubles de grande hauteur et une forte concentration d’activités économiques. Le centre est un espace <strong>dense</strong>, bien desservi par les transports, souvent rénové et valorisé (la <strong>gentrification</strong>).</p>
+
+      <h5>B. Les périphéries urbaines</h5>
+      <p>Les <strong>banlieues</strong> et espaces périphériques regroupent :</p>
+      <ul>
+        <li>des <strong>quartiers résidentiels</strong> (lotissements pavillonnaires) ;</li>
+        <li>des <strong>grands ensembles</strong> (immeubles) ;</li>
+        <li>des zones commerciales ;</li>
+        <li>des zones industrielles (ou zones d’activités).</li>
+      </ul>
+      <p>On parle de <strong>périurbanisation</strong> lorsque des habitants s’installent de plus en plus loin du centre tout en y travaillant. Cela augmente les déplacements quotidiens et la <strong>dépendance à la voiture</strong>.</p>
+
+      <h4>III. Des villes attractives mais fragmentées</h4>
+      <p>Les villes sont <strong>attractives</strong> car elles offrent des emplois, des universités, des services de santé, des équipements culturels et des réseaux de transport.</p>
+      <p>Mais les villes sont aussi <strong>fragmentées</strong> : populations et activités ne se répartissent pas de façon égale. On observe :</p>
+      <ul>
+        <li>des quartiers riches ;</li>
+        <li>des quartiers populaires ;</li>
+        <li>parfois des <strong>bidonvilles</strong>, dans certaines villes des pays en développement.</li>
+      </ul>
+      <p>La croissance urbaine rapide pose plusieurs <strong>problèmes</strong> : embouteillages, pollution, artificialisation des sols, <strong>inégalités socio-spatiales</strong> (ségrégation) et difficultés d’accès au logement.</p>
+
+      <div class="fiche-note"><strong>Conclusion —</strong> L’urbanisation est un phénomène mondial lié à la mondialisation. Elle transforme les paysages urbains, entre centres dynamiques et périphéries en expansion. Les villes sont à la fois des espaces d’opportunités et des territoires marqués par des inégalités et des défis environnementaux.</div>
+    `,
+    vocab:[
+      {t:'Agglomération', d:'Territoire constitué par une ville-centre (une commune) et sa banlieue (plusieurs communes).'},
+      {t:'Aire urbaine', d:'Ensemble de communes proches les unes des autres, avec une ville-centre, sa banlieue et des communes périurbaines.'},
+      {t:'Banlieue', d:'Ensemble des communes périphériques à la ville-centre d’une agglomération, administrativement indépendantes mais formant avec elle une unité urbaine.'},
+      {t:'Centre / centralité', d:'Concentration des fonctions et des services dans les quartiers centraux de la ville.'},
+      {t:'Edge city', d:'Espace urbanisé en périphérie qui concentre des bureaux, des services et des centres commerciaux.'},
+      {t:'Étalement urbain', d:'Extension des banlieues et des zones urbaines à la périphérie des agglomérations.'},
+      {t:'Gated community', d:'Lotissement privé, fermé et surveillé.'},
+      {t:'Gentrification', d:'Rénovation d’un quartier et installation de populations aisées, souvent au détriment des populations plus pauvres.'},
+      {t:'Mégapole', d:'Ville peuplée d’au moins 10 millions d’habitants.'},
+      {t:'Métropole', d:'Ville concentrant des fonctions économique, politique et culturelle.'},
+      {t:'Mégalopole', d:'Très grand espace urbanisé formé de plusieurs agglomérations.'},
+      {t:'Métropolisation', d:'Concentration des activités et de la population au sein des grandes villes.'},
+      {t:'Mondialisation', d:'Mise en relation des différentes parties du monde par des flux matériels (marchandises, humains) et immatériels (technologies, informations…), créant une interdépendance.'},
+      {t:'Périurbanisation', d:'Extension de la ville dans les espaces ruraux environnants.'},
+      {t:'Quartier d’affaires (C.B.D — Central Business District)', d:'Quartier central constitué de grandes tours (gratte-ciel) où se concentrent des activités économiques importantes (banque, commerce de luxe, bureaux).'},
+      {t:'Ségrégation spatiale', d:'Séparation dans le paysage des populations selon des critères social, ethnique et culturel.'},
+      {t:'Taux d’urbanisation', d:'Pourcentage de la population d’un pays vivant en ville.'},
+      {t:'Urbanisation', d:'Augmentation de la population urbaine et/ou transformation d’un espace rural en espace urbain.'}
+    ]
+  },
+
+  /* === Histoire · Thème 1 — La Révolution française et l’Empire (1789-1815) === */
+  'la-revolution-francaise-et-lempire':{
+    fiche:`
+      <div class="fiche-q"><strong>Problématique —</strong> Quels grands changements la France et l’Europe connaissent-elles entre 1789 et 1815 ?</div>
+
+      <h4>Introduction</h4>
+      <p>La <strong>Révolution américaine de 1776</strong> a des échos en Europe à la fin du XVIIIᵉ siècle. À cette époque, la France traverse une grave <strong>crise financière, économique et sociale</strong> : les dépenses de l’État explosent (soutien militaire aux États-Unis) et le prix du blé connaît une forte inflation, ce qui provoque le mécontentement de la population. Les <strong>idées des Lumières</strong> se diffusent : on veut mettre fin à la <strong>monarchie absolue</strong> et à la <strong>société d’ordres</strong>.</p>
+
+      <h4>I. De la période révolutionnaire au Iᵉʳ Empire</h4>
+
+      <h5>A) L’année 1789</h5>
+      <ul>
+        <li><strong>5 mai 1789 :</strong> Louis XVI réunit les <strong>États généraux</strong>.</li>
+        <li><strong>17 juin 1789 :</strong> les députés du tiers état se proclament <strong>Assemblée nationale</strong>.</li>
+        <li><strong>20 juin 1789 :</strong> <strong>serment du Jeu de paume</strong> — ils jurent de ne pas se séparer avant d’avoir rédigé une constitution imposant au roi le partage des pouvoirs (rejoints le 27 par le Clergé et la Noblesse).</li>
+        <li><strong>9 juillet 1789 :</strong> Louis XVI accepte une <strong>Assemblée constituante</strong>.</li>
+        <li><strong>14 juillet 1789 :</strong> <strong>prise de la Bastille</strong> ; la <strong>Grande Peur</strong> gagne les campagnes.</li>
+        <li><strong>4 août 1789 :</strong> <strong>abolition des privilèges</strong>.</li>
+        <li><strong>26 août 1789 :</strong> adoption de la <strong>Déclaration des droits de l’Homme et du citoyen</strong> (DDHC), inspirée des Lumières.</li>
+      </ul>
+
+      <h5>B) De la monarchie constitutionnelle à la Iᵉ République</h5>
+      <p>En <strong>1791</strong>, une Constitution organise le partage des pouvoirs entre le roi et une Assemblée élue au <strong>suffrage censitaire</strong> : c’est la <strong>monarchie constitutionnelle</strong>. Mais le roi <strong>fuit et est rattrapé à Varennes le 21 juin 1791</strong> : accusé de trahison (soupçonné de s’être allié avec l’Autriche et la Prusse), il voit le peuple envahir les Tuileries le <strong>10 août 1792</strong>. Emprisonné puis condamné par la <strong>Convention</strong> (assemblée élue au suffrage universel masculin), il est guillotiné le <strong>21 janvier 1793</strong>. La <strong>Iᵉ République</strong> est proclamée le <strong>22 septembre 1792</strong> (victoire de <strong>Valmy</strong> deux jours plus tôt).</p>
+
+      <h6>1) La Terreur</h6>
+      <p>La France est attaquée par les puissances européennes <strong>coalisées</strong> (Prusse, Autriche, Angleterre) et connaît une <strong>guerre civile</strong> : les <strong>royalistes</strong> (partisans de la monarchie) s’opposent aux partisans de la république. Pour faire face à ces menaces, la République <strong>suspend les libertés</strong> et la « <strong>loi des suspects</strong> » permet d’arrêter les ennemis de la République. <strong>Robespierre</strong> est finalement arrêté et guillotiné.</p>
+
+      <h6>2) Le Consulat</h6>
+      <p>Le <strong>9 novembre 1799</strong>, Napoléon déclenche un <strong>coup d’État</strong> pour s’emparer du pouvoir. Il fait rédiger une nouvelle constitution qui met en place le <strong>Consulat</strong> : ce régime donne tous les pouvoirs au <strong>Premier Consul</strong> (Napoléon), bientôt nommé <strong>consul à vie</strong>.</p>
+
+      <h5>C) De Napoléon Bonaparte à Napoléon Iᵉʳ</h5>
+      <p>Le <strong>2 décembre 1804</strong>, Napoléon se fait sacrer <strong>empereur</strong> et devient <strong>Napoléon Iᵉʳ</strong>. Il se comporte en roi et renforce sa <strong>dictature</strong> : répression des opposants, contrôle de la population et de la presse, <strong>censure</strong>.</p>
+
+      <h4>II. Des bouleversements majeurs en France et en Europe (1789-1815)</h4>
+
+      <h5>A) En France</h5>
+
+      <h6>1) Des transformations politiques et administratives</h6>
+      <p>Pour la première fois, les Français deviennent des <strong>citoyens</strong> et incarnent la <strong>souveraineté nationale</strong> (autrefois détenue par le roi). La <strong>Constitution</strong> définit le partage des pouvoirs et donne au peuple le droit d’<strong>élire ses représentants</strong> ; les citoyens participent à la défense (loi de 1798 sur le service militaire, les <strong>conscrits</strong>). Le territoire est réorganisé en <strong>départements, districts et cantons</strong> ; en 1800, Napoléon crée les <strong>préfets</strong>.</p>
+
+      <h6>2) Des transformations sociales</h6>
+      <ul>
+        <li>Les citoyens obtiennent des droits (DDHC) et des <strong>libertés</strong> : liberté d’expression et liberté individuelle.</li>
+        <li><strong>1789 :</strong> proclamation de l’<strong>égalité</strong> devant l’impôt et la justice — la loi est la même pour tous.</li>
+        <li>Sous le Iᵉʳ Empire, certains acquis reculent : la liberté est limitée, l’égalité est remise en question (<strong>Légion d’honneur</strong>, création des <strong>lycées en 1802</strong>), le <strong>mérite</strong> prévaut.</li>
+        <li>Le <strong>Code civil (1804)</strong> protège les citoyens, mais l’égalité n’est pas garantie (les femmes ont moins de droits).</li>
+        <li><strong>Esclavage :</strong> aboli en <strong>1794</strong>, puis rétabli dans les colonies par Napoléon en <strong>1802</strong>.</li>
+      </ul>
+
+      <h6>3) Des transformations religieuses</h6>
+      <ul>
+        <li>L’Église perd de l’influence : <strong>liberté de culte</strong> (DDHC) et biens du clergé rendus à l’État.</li>
+        <li><strong>1790 :</strong> l’Église de France devient une <strong>Église d’État</strong> (le clergé prête serment à la nation).</li>
+        <li>Création de l’<strong>état civil</strong> : c’est désormais l’État qui enregistre les naissances et les décès.</li>
+        <li><strong>1801 :</strong> le <strong>Concordat</strong> maintient la liberté religieuse et reconnaît le catholicisme comme religion de la majorité ; les évêques sont choisis par le gouvernement.</li>
+      </ul>
+
+      <h6>4) Des transformations économiques</h6>
+      <p>En <strong>1790</strong>, l’Académie des sciences conçoit une <strong>unité de poids et mesure</strong> commune (contre les fraudes) et les <strong>douanes</strong> intérieures sont supprimées. La <strong>liberté d’entreprendre</strong> s’installe : c’est la naissance du <strong>libéralisme économique</strong>. Napoléon met en place une <strong>monnaie unique</strong>, le <strong>franc germinal</strong>.</p>
+
+      <h5>B) En Europe</h5>
+      <p>La Révolution provoque de fortes réactions : les <strong>monarchies absolues</strong> craignent la diffusion des idées révolutionnaires, tandis que se développe le <strong>sentiment national</strong> — le peuple prend conscience d’appartenir à une <strong>nation</strong> qu’il veut défendre et gouverner lui-même (Allemagne, Italie). Sous le Consulat et l’Empire, Napoléon multiplie les <strong>conquêtes</strong> : nombreuses <strong>annexions</strong> (jusqu’à 130 départements) et <strong>États sous contrôle</strong> gérés par sa famille (ex. : le Royaume d’Italie). Cette domination s’achève avec sa <strong>défaite à Waterloo en 1815</strong>, face aux Anglais.</p>
+
+      <div class="fiche-note"><strong>Repère — dates clés :</strong> 14 juillet 1789 prise de la Bastille · 26 août 1789 DDHC · 21 juin 1791 fuite à Varennes · 22 sept. 1792 Iᵉ République · 21 janvier 1793 exécution de Louis XVI · 9 nov. 1799 coup d’État de Bonaparte · 2 décembre 1804 sacre de Napoléon · 1804 Code civil · 1815 Waterloo.</div>
+    `
+  },
+
+  /* === Géographie · Thème 2 — Les migrations internationales === */
+  'les-migrations-internationales':{
+    fiche:`
+      <div class="fiche-q"><strong>Problématique —</strong> Comment s’organisent les principales migrations dans le monde ?</div>
+
+      <h4>I. Les migrations internationales</h4>
+      <p><strong>Migration internationale :</strong> déplacement d’une personne (ou d’un groupe de personnes) d’un pays vers un autre pour s’y installer.</p>
+      <p><strong>Migrant :</strong> selon l’ONU, personne qui s’installe dans un pays étranger au sien pour au moins 1 an.</p>
+
+      <h5>A) La croissance des migrations</h5>
+      <ul>
+        <li>En <strong>2024</strong>, on compte environ <strong>304 millions</strong> de migrants internationaux, soit près de <strong>3 %</strong> de la population mondiale.</li>
+        <li>Avec la <strong>mondialisation</strong>, toutes les régions du monde sont concernées, mais les migrations ont surtout lieu <strong>à l’intérieur des États</strong>.</li>
+      </ul>
+
+      <h5>B) Les principales régions de départ et d’arrivée</h5>
+      <p>Les pays <strong>développés et mondialisés</strong> attirent le plus, notamment depuis les pays moins développés : ce sont souvent des <strong>flux Sud-Nord</strong>. Aujourd’hui, les flux tendent à s’équilibrer :</p>
+      <ul>
+        <li><strong>Flux Nord-Sud</strong> (des pays développés vers les pays en développement) ;</li>
+        <li><strong>Flux Nord-Nord</strong> (entre pays développés) ;</li>
+        <li><strong>Flux Sud-Sud</strong> (entre pays moins développés).</li>
+      </ul>
+      <p>Les principales migrations sont <strong>régionales</strong> (de proximité).</p>
+
+      <h4>II. Les raisons des migrations</h4>
+
+      <h5>A) Des raisons économiques</h5>
+      <p>La plupart des migrations sont <strong>économiques</strong> : les migrants recherchent de <strong>meilleures conditions de vie</strong> (ex. : les pays du <strong>Golfe Persique</strong> font appel à la main-d’œuvre d’Asie du Sud et d’Afrique). Les pays développés offrent aussi de meilleures formations, d’où des migrations pour les <strong>études</strong>, y compris entre pays du Nord (ex. : le programme <strong>Erasmus</strong>). Les diplômés et les travailleurs qualifiés partent ensuite vers les pays aux salaires plus attractifs : c’est le <strong>brain drain</strong> (la fuite des cerveaux).</p>
+
+      <h5>B) Des raisons politiques</h5>
+      <p>De plus en plus de migrants partent pour des <strong>raisons politiques</strong> : pays en guerre, dictature, régime instable (ex. : Ukraine, Syrie, Côte d’Ivoire). Certains obtiennent le statut de <strong>réfugié</strong> ; pour cela, il faut d’abord être <strong>demandeur d’asile</strong>.</p>
+      <p><strong>Réfugié :</strong> personne qui fuit son pays pour des raisons politiques, et/ou migrant ayant obtenu l’asile politique.</p>
+
+      <h5>C) Les déplacés climatiques</h5>
+      <p>Les <strong>déplacés climatiques</strong> sont de plus en plus nombreux à cause des catastrophes naturelles (montée des eaux, désertification). Ils ne sont <strong>pas reconnus par le droit international</strong>, contrairement aux réfugiés politiques. Ils pourraient être <strong>250 millions d’ici 2050</strong> (ONU).</p>
+
+      <h4>III. Les effets des migrations</h4>
+
+      <h5>A) Dans les pays d’arrivée</h5>
+      <p>On observe une <strong>fermeture des frontières</strong> (ex. : en Europe, <strong>Ceuta et Melilla</strong> pour l’Espagne). Les frontières sont <strong>contrôlées</strong> et matérialisées par des murs, des barrières et des barbelés, mais aussi par des hautes technologies (drones, caméras, détecteurs). Cela accentue le <strong>racisme</strong> et la <strong>xénophobie</strong>, et les États prennent des mesures contre l’immigration (ex. : la loi immigration en France en <strong>2023</strong>).</p>
+
+      <h5>B) Pour les pays de départ</h5>
+      <ul>
+        <li>Le départ des travailleurs qualifiés est une <strong>perte</strong> pour les pays d’origine : manque de main-d’œuvre qualifiée et ralentissement du développement.</li>
+        <li>Les émigrés envoient une part importante de leurs revenus à leurs proches restés au pays : ce sont les <strong>remises</strong> (ex. : plus de <strong>30 % du PIB en Haïti</strong>).</li>
+      </ul>
+
+      <div class="fiche-note"><strong>Conclusion —</strong> La mondialisation (la mise en relation des différentes parties du monde par l’accélération des échanges, favorisée par la révolution des transports et des télécommunications) accentue les migrations internationales. Mais certains événements peuvent les ralentir, comme l’épidémie de <strong>Covid-19</strong>, qui a entraîné la fermeture des frontières.</div>
+    `,
+    docs:[
+      { label:'Témoignage de Julienne (Cameroun → Europe)', pdf:'julienne', note:'Extrait de C. Schmoll, « Les Damnées de la mer » (2020) — version élèves · PDF' }
+    ]
+  },
+
+  /* === EMC — Les libertés fondamentales === */
+  'les-libertes-fondamentales':{
+    fiche:`
+      <div class="fiche-q"><strong>Problématique —</strong> Qu’est-ce que la liberté, et comment est-elle protégée — et limitée — en France ?</div>
+
+      <h4>I. Définition et importance de la liberté</h4>
+      <p>La <strong>liberté</strong> est le droit d’agir selon sa volonté, dans les limites fixées par la <strong>loi</strong> et le respect des <strong>droits d’autrui</strong>. C’est un principe fondamental de la République française, inscrit dans sa devise : « <strong>Liberté, Égalité, Fraternité</strong> ».</p>
+
+      <h4>II. Les libertés fondamentales</h4>
+
+      <h5>1) Les libertés individuelles</h5>
+      <ul>
+        <li>Liberté d’<strong>opinion</strong> et de <strong>conscience</strong> ;</li>
+        <li>Liberté d’<strong>expression</strong> ;</li>
+        <li>Liberté de <strong>circulation</strong>.</li>
+      </ul>
+
+      <h5>2) Les libertés collectives</h5>
+      <ul>
+        <li>Liberté de <strong>réunion</strong> ;</li>
+        <li>Liberté d’<strong>association</strong> ;</li>
+        <li>Liberté de <strong>manifestation</strong>.</li>
+      </ul>
+
+      <h4>III. L’histoire des libertés et les textes fondamentaux</h4>
+      <p>Plusieurs textes juridiques majeurs consacrent et protègent les libertés en France :</p>
+      <ul>
+        <li>La <strong>Déclaration des droits de l’Homme et du citoyen (1789)</strong> — Article 4 : « La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui. »</li>
+        <li>La <strong>Constitution du 4 octobre 1958</strong> — Article 1 : « La France est une République indivisible, <strong>laïque</strong>, démocratique et sociale. Elle assure l’égalité devant la loi de tous les citoyens… Elle respecte toutes les croyances. »</li>
+        <li>La <strong>loi du 9 décembre 1905</strong> sur la séparation des Églises et de l’État.</li>
+        <li>La <strong>Déclaration universelle des droits de l’homme (1948)</strong>.</li>
+      </ul>
+
+      <h4>IV. Les limites de la liberté et les enjeux actuels</h4>
+      <p>Les libertés <strong>ne sont pas absolues</strong> : elles sont encadrées par la loi pour</p>
+      <ul>
+        <li>protéger les <strong>droits d’autrui</strong> ;</li>
+        <li>préserver l’<strong>ordre public</strong> ;</li>
+        <li>garantir la <strong>sécurité nationale</strong>.</li>
+      </ul>
+      <p>Aujourd’hui, la liberté doit faire face aux <strong>discours de haine</strong>, à la <strong>protection des données personnelles</strong> et au défi de concilier <strong>sécurité et liberté</strong>.</p>
+
+      <div class="fiche-note"><strong>Repère — dates clés :</strong> 1789 Déclaration des droits de l’Homme et du citoyen · 1901 loi sur la liberté d’association · 1905 séparation des Églises et de l’État · 1948 Déclaration universelle des droits de l’homme.</div>
+    `
+  },
+
+  /* === Histoire · Thème 1 — Bourgeoisies marchandes, négoces, traites négrières et esclavage === */
+  'bourgeoisies-marchandes-negoces-internationaux-traites-negri':{
+    fiche:`
+      <div class="fiche-q"><strong>Problématique —</strong> Comment le commerce colonial enrichit-il les bourgeoisies marchandes européennes et participe-t-il à l’essor de l’esclavage ?</div>
+
+      <h4>I. L’Europe et le monde au XVIIIᵉ siècle</h4>
+
+      <h5>A) Une Europe puissante</h5>
+      <p>À partir du XVIᵉ siècle, les Européens fondent des <strong>empires coloniaux</strong> outre-mer. Au XVIIIᵉ siècle, les possessions <strong>espagnoles et portugaises</strong> sont les plus vastes, mais les Français, les Britanniques et les Provinces-Unies possèdent aussi des colonies et des <strong>comptoirs</strong>. C’est la <strong>première mondialisation</strong>.</p>
+
+      <h5>B) L’âge d’or du négoce international</h5>
+      <p>Au XVIIIᵉ siècle, les échanges entre les continents sont massifs — c’est le <strong>commerce triangulaire</strong> :</p>
+      <ul>
+        <li>les Européens <strong>exportent</strong> des produits manufacturés et des céréales ;</li>
+        <li>ils <strong>importent</strong> d’Amérique des produits tropicaux (café, sucre…) ;</li>
+        <li>les <strong>esclaves</strong> capturés en Afrique sont vendus en Amérique.</li>
+      </ul>
+      <p>En Asie, le commerce passe par de grandes <strong>compagnies de commerce</strong>. Grâce à ces échanges, les <strong>ports atlantiques</strong> (ex. : <strong>Bordeaux</strong>, <strong>Nantes</strong>) s’enrichissent, ce qui permet l’essor d’une <strong>bourgeoisie marchande</strong> (négociants et armateurs).</p>
+
+      <h4>II. L’organisation de la traite atlantique</h4>
+
+      <h5>A) La capture des esclaves</h5>
+      <p>Les esclaves sont le plus souvent capturés ou achetés par des <strong>rois africains</strong> ou des négriers, puis conduits vers la côte où les capitaines des <strong>navires négriers</strong> les échangent contre des armes, de l’alcool ou des tissus.</p>
+
+      <h5>B) Le « passage du milieu »</h5>
+      <p>La traversée de l’Atlantique dure plusieurs semaines et est très éprouvante : environ <strong>10 % des esclaves meurent</strong> pendant le voyage. Arrivés en Amérique, ils sont vendus pour fournir la main-d’œuvre des plantations : c’est la <strong>traite négrière</strong> (ou traite atlantique).</p>
+
+      <h4>III. L’esclavage dans les colonies</h4>
+
+      <h5>A) L’économie de plantation</h5>
+      <p>Dans les colonies d’Amérique et des Antilles, les colons possèdent de grandes <strong>plantations</strong> : de vastes domaines agricoles où travaillent les esclaves. On y cultive des plantes tropicales destinées à l’exportation — <strong>canne à sucre</strong> (sucre et rhum), coton, café, cacao, tabac — revendues très cher en Europe.</p>
+
+      <h5>B) La vie dans les plantations</h5>
+      <p>Les esclaves effectuent le travail agricole et sont au service de leur maître. Dans les colonies françaises, ils sont régis par le <strong>Code Noir (1685)</strong>. Leurs conditions de vie sont <strong>terribles</strong> (tortures, mauvais logement, malnutrition, viols…) et ils sont très rarement affranchis.</p>
+
+      <h5>C) Des résistances au XVIIIᵉ siècle</h5>
+      <p>Certains esclaves s’enfuient (les <strong>marrons</strong>), d’autres se révoltent — comme à <strong>Saint-Domingue</strong>, sous la conduite de <strong>Toussaint Louverture</strong>. En Europe, des voix dénoncent ces crimes et militent pour l’<strong>abolition</strong>. Les grandes puissances s’engagent à abolir la traite en <strong>1815</strong>, mais celle-ci se poursuit jusqu’aux années <strong>1860</strong>.</p>
+
+      <div class="fiche-note"><strong>Repère — dates clés :</strong> XVIᵉ s. débuts des empires coloniaux · XVIIIᵉ s. apogée du commerce triangulaire · 1685 Code Noir · 1815 engagement d’abolir la traite (poursuivie jusque vers 1860).</div>
+    `
+  },
+
+  /* === Maths — Équations (leçon scannée, affichée en images) === */
+  'equations':{
+    fiche:`
+      <div class="fiche-q"><strong>Objectif —</strong> Comprendre ce qu’est une équation et savoir la résoudre.</div>
+
+      <div class="mblock"><span class="tag">Définition</span>Une <strong>équation</strong> est une <strong>égalité</strong> dans laquelle figurent un ou plusieurs <strong>nombres inconnus</strong>, désignés par une lettre.</div>
+
+      <div class="mblock"><span class="tag soft">Exemple</span>
+        <div class="eq">x + 5 = 14 − 2x</div>
+        <p>équation d’inconnue <strong>x</strong>.</p>
+        <div class="eq">5x + 7y = −1</div>
+        <p>équation d’inconnues <strong>x</strong> et <strong>y</strong>.</p>
+        <p>Dans x + 5 = 14 − 2x : « x + 5 » est le <strong>1ᵉʳ membre</strong> et « 14 − 2x » le <strong>2ᵉ membre</strong>.</p>
+      </div>
+
+      <div class="mblock"><span class="tag">Définition</span><strong>Résoudre</strong> une équation d’inconnue x, c’est trouver <strong>toutes les valeurs de x</strong> qui rendent l’égalité vraie. Chacune de ces valeurs est une <strong>solution</strong> de l’équation.</div>
+
+      <div class="mblock"><span class="tag soft">Exemple</span>
+        <p><strong>3</strong> est une solution de x + 5 = 14 − 2x, car :</p>
+        <div class="eq">3 + 5 = 8   et   14 − 2 × 3 = 14 − 6 = 8</div>
+        <p>L’égalité est vraie pour x = 3.</p>
+      </div>
+
+      <div class="mblock"><span class="tag soft">Remarque</span>Une équation peut avoir <strong>une solution</strong>, <strong>plusieurs solutions</strong>, ou <strong>aucune solution</strong> : cela dépend de l’équation.</div>
+
+      <div class="mblock"><span class="tag">Propriété 1</span>On ne change pas une égalité lorsqu’on <strong>ajoute</strong> ou qu’on <strong>soustrait</strong> un même nombre à chacun de ses membres.
+        <div class="eq">si a = b   alors   a + c = b + c   et   a − c = b − c</div>
+        <p>(a, b et c sont des nombres relatifs.)</p>
+      </div>
+
+      <div class="mblock"><span class="tag">Propriété 2</span>On ne change pas une égalité lorsqu’on <strong>multiplie</strong> ou qu’on <strong>divise</strong> chacun de ses membres par un même nombre <strong>non nul</strong>.
+        <div class="eq">si a = b   alors   a × c = b × c   et   a ∕ c = b ∕ c   (c ≠ 0)</div>
+      </div>
+
+      <div class="mblock"><span class="tag">Méthode</span>Pour résoudre une équation du <strong>1ᵉʳ degré</strong> d’inconnue x :
+        <ol>
+          <li>on rassemble tous les <strong>termes en x</strong> du même côté (propriété 1) ;</li>
+          <li>on rassemble tous les <strong>termes numériques</strong> de l’autre côté (propriété 1) ;</li>
+          <li>on <strong>isole x</strong> (propriété 2) ;</li>
+          <li>on écrit une <strong>phrase de conclusion</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="mblock"><span class="tag soft">Exemple résolu</span>
+        <div class="calc">
+          <span class="l">4x + 7</span><span class="o">=</span><span class="r">−8x + 9</span><span class="st"></span>
+          <span class="l">4x + 8x + 7</span><span class="o">=</span><span class="r">−8x + 8x + 9</span><span class="st">①</span>
+          <span class="l">12x + 7</span><span class="o">=</span><span class="r">9</span><span class="st"></span>
+          <span class="l">12x + 7 − 7</span><span class="o">=</span><span class="r">9 − 7</span><span class="st">②</span>
+          <span class="l">12x</span><span class="o">=</span><span class="r">2</span><span class="st"></span>
+          <span class="l">12x ∕ 12</span><span class="o">=</span><span class="r">2 ∕ 12</span><span class="st">③</span>
+          <span class="l">x</span><span class="o">=</span><span class="r">1 ∕ 6</span><span class="st"></span>
+        </div>
+        <p>La solution de l’équation est <strong>1 ∕ 6</strong>.</p>
+      </div>
+
+      <div class="fiche-note"><strong>À retenir —</strong> La solution d’une équation est toujours une <strong>valeur exacte</strong> : on ne donne jamais de valeur approchée.</div>
+    `
+  },
+
+  /* === Maths — Le théorème de Thalès === */
+  'le-theoreme-de-thales':{
+    fiche:`
+      <div class="fiche-q"><strong>Objectif —</strong> Connaître le théorème de Thalès et sa réciproque, et savoir s’en servir pour calculer une longueur ou étudier le parallélisme.</div>
+
+      <h4>I. Le théorème de Thalès</h4>
+
+      <div class="mblock"><span class="tag">Théorème</span>
+        <svg class="fig" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg" font-size="13" font-family="ui-monospace,monospace">
+          <polygon points="140,16 252,158 28,158" fill="#EAF7F1" stroke="#4A4360" stroke-width="2"/>
+          <line x1="77" y1="96" x2="203" y2="96" stroke="#2C9E77" stroke-width="2.6"/>
+          <text x="140" y="12" text-anchor="middle" fill="#4A4360">A</text>
+          <text x="258" y="162" fill="#4A4360">B</text>
+          <text x="14" y="162" fill="#4A4360">C</text>
+          <text x="207" y="93" fill="#2C9E77">M</text>
+          <text x="64" y="93" fill="#2C9E77">N</text>
+        </svg>
+        <p><strong>ABC</strong> est un triangle, <strong>M ∈ [AB]</strong> et <strong>N ∈ [AC]</strong>. Si les droites <strong>(MN) et (BC) sont parallèles</strong>, alors :</p>
+        <div class="eq"><span class="fr"><span>AM</span><span>AB</span></span> = <span class="fr"><span>AN</span><span>AC</span></span> = <span class="fr"><span>MN</span><span>BC</span></span></div>
+      </div>
+
+      <div class="mblock"><span class="tag soft">Remarque</span>On dit aussi que les triangles <strong>AMN</strong> et <strong>ABC</strong> ont les longueurs de leurs côtés <strong>proportionnelles</strong>.</div>
+
+      <div class="mblock"><span class="tag">Méthode</span>Calculer une longueur.
+        <svg class="fig" viewBox="0 0 280 185" xmlns="http://www.w3.org/2000/svg" font-size="13" font-family="ui-monospace,monospace">
+          <polygon points="140,16 28,162 252,162" fill="#EAF7F1" stroke="#4A4360" stroke-width="2"/>
+          <line x1="88" y1="84" x2="192" y2="84" stroke="#2C9E77" stroke-width="2.6"/>
+          <text x="140" y="12" text-anchor="middle" fill="#4A4360">T</text>
+          <text x="14" y="166" fill="#4A4360">R</text>
+          <text x="258" y="166" fill="#4A4360">V</text>
+          <text x="68" y="81" fill="#2C9E77">S</text>
+          <text x="196" y="81" fill="#2C9E77">U</text>
+        </svg>
+        <p><strong>Énoncé :</strong> TS = 1,5 ; TU = 2 ; SU = 3 ; RV = 4. Calculer RT et TV.</p>
+        <p>Dans le triangle RTV : S ∈ [RT], U ∈ [TV] et (SU) // (RV). D’après le théorème de Thalès :</p>
+        <div class="eq"><span class="fr"><span>TS</span><span>TR</span></span> = <span class="fr"><span>TU</span><span>TV</span></span> = <span class="fr"><span>SU</span><span>RV</span></span>   soit   <span class="fr"><span>1,5</span><span>TR</span></span> = <span class="fr"><span>2</span><span>TV</span></span> = <span class="fr"><span>3</span><span>4</span></span></div>
+        <p><strong>Calcul de RT</strong> (à partir de <span class="fr"><span>1,5</span><span>TR</span></span> = <span class="fr"><span>3</span><span>4</span></span>) :</p>
+        <div class="eq">TR = <span class="fr"><span>1,5 × 4</span><span>3</span></span> = 2</div>
+        <p><strong>Calcul de TV</strong> (à partir de <span class="fr"><span>2</span><span>TV</span></span> = <span class="fr"><span>3</span><span>4</span></span>) :</p>
+        <div class="eq">TV = <span class="fr"><span>2 × 4</span><span>3</span></span> = <span class="fr"><span>8</span><span>3</span></span></div>
+      </div>
+
+      <h4>II. Montrer que deux droites ne sont PAS parallèles</h4>
+
+      <div class="mblock"><span class="tag">Méthode</span>Utiliser le théorème de Thalès pour prouver que des droites <strong>ne sont pas parallèles</strong>.
+        <svg class="fig" viewBox="0 0 280 185" xmlns="http://www.w3.org/2000/svg" font-size="13" font-family="ui-monospace,monospace">
+          <polygon points="40,24 258,66 72,168" fill="#EAF7F1" stroke="#4A4360" stroke-width="2"/>
+          <line x1="63" y1="129" x2="185" y2="52" stroke="#2C9E77" stroke-width="2.6"/>
+          <text x="28" y="22" fill="#4A4360">A</text>
+          <text x="264" y="68" fill="#4A4360">C</text>
+          <text x="64" y="182" fill="#4A4360">D</text>
+          <text x="189" y="49" fill="#2C9E77">B</text>
+          <text x="46" y="131" fill="#2C9E77">E</text>
+        </svg>
+        <p><strong>Énoncé :</strong> AB = 3 cm, AC = 4,5 cm, AE = 4 cm, AD = 5,5 cm. Les droites (EB) et (DC) sont-elles parallèles ?</p>
+        <p><strong>①</strong> Dans le triangle ADC, E ∈ [AD] et B ∈ [AC].</p>
+        <p><strong>②</strong> D’une part :</p>
+        <div class="eq"><span class="fr"><span>AB</span><span>AC</span></span> = <span class="fr"><span>3</span><span>4,5</span></span> = <span class="fr"><span>2</span><span>3</span></span></div>
+        <p>D’autre part :</p>
+        <div class="eq"><span class="fr"><span>AE</span><span>AD</span></span> = <span class="fr"><span>4</span><span>5,5</span></span> = <span class="fr"><span>8</span><span>11</span></span></div>
+        <p><strong>③</strong> donc <span class="fr"><span>AB</span><span>AC</span></span> ≠ <span class="fr"><span>AE</span><span>AD</span></span>.</p>
+        <p><strong>④</strong> Alors, d’après le théorème de Thalès, les droites <strong>(EB) et (DC) ne sont pas parallèles</strong>.</p>
+      </div>
+
+      <div class="mblock"><span class="tag soft">Commentaires</span>
+        <ol>
+          <li>Phrase d’introduction <strong>obligatoire</strong>.</li>
+          <li>Au brouillon, on écrit les 3 quotients de Thalès, puis on en choisit <strong>deux</strong> (ceux dont on connaît toutes les longueurs) et on les calcule <strong>séparément</strong>. Les longueurs doivent être dans la <strong>même unité</strong> et on reste en <strong>valeur exacte</strong>.</li>
+          <li>On a trouvé deux résultats <strong>différents</strong> → on conclut avec le symbole <strong>≠</strong>.</li>
+          <li>Phrase de conclusion <strong>obligatoire</strong>.</li>
+        </ol>
+      </div>
+
+      <h4>III. La réciproque — montrer que deux droites SONT parallèles</h4>
+
+      <div class="mblock"><span class="tag">Réciproque</span>Dans le triangle ABC, M ∈ [AB] et N ∈ [AC]. Si <span class="fr"><span>AM</span><span>AB</span></span> = <span class="fr"><span>AN</span><span>AC</span></span>, alors les droites <strong>(MN) et (BC) sont parallèles</strong>.</div>
+
+      <div class="mblock"><span class="tag">Méthode</span>Prouver que deux droites <strong>sont parallèles</strong>.
+        <svg class="fig" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg" font-size="13" font-family="ui-monospace,monospace">
+          <polygon points="24,90 256,28 244,158" fill="#EAF7F1" stroke="#4A4360" stroke-width="2"/>
+          <line x1="179" y1="49" x2="171" y2="135" stroke="#2C9E77" stroke-width="2.6"/>
+          <text x="12" y="94" fill="#4A4360">A</text>
+          <text x="262" y="28" fill="#4A4360">B</text>
+          <text x="250" y="162" fill="#4A4360">C</text>
+          <text x="183" y="46" fill="#2C9E77">M</text>
+          <text x="175" y="148" fill="#2C9E77">N</text>
+        </svg>
+        <p><strong>Énoncé :</strong> AM = 4 cm, AB = 6 cm, AN = 3 cm, AC = 4,5 cm. Les droites (MN) et (BC) sont-elles parallèles ?</p>
+        <p>Dans le triangle ABC, M ∈ [AB] et N ∈ [AC].</p>
+        <p>D’une part :</p>
+        <div class="eq"><span class="fr"><span>AM</span><span>AB</span></span> = <span class="fr"><span>4</span><span>6</span></span> = <span class="fr"><span>2</span><span>3</span></span></div>
+        <p>D’autre part :</p>
+        <div class="eq"><span class="fr"><span>AN</span><span>AC</span></span> = <span class="fr"><span>3</span><span>4,5</span></span> = <span class="fr"><span>2</span><span>3</span></span></div>
+        <p>donc <span class="fr"><span>AM</span><span>AB</span></span> = <span class="fr"><span>AN</span><span>AC</span></span>.</p>
+        <p>Alors, d’après la <strong>réciproque</strong> du théorème de Thalès, les droites <strong>(MN) et (BC) sont parallèles</strong>.</p>
+      </div>
+
+      <div class="mblock"><span class="tag soft">Commentaires</span>
+        <ul>
+          <li>Cette méthode ressemble beaucoup à la précédente ; la différence arrive <strong>à la fin</strong> : on trouve deux résultats <strong>identiques</strong> → on conclut avec le symbole <strong>=</strong>.</li>
+          <li>La phrase de conclusion est <strong>légèrement différente</strong> (on cite la réciproque).</li>
+          <li>Si on ne connaît pas la réponse au départ, on commence la rédaction commune ; c’est seulement à la fin du calcul qu’on sait si on conclut avec le théorème ou avec la réciproque.</li>
+        </ul>
+      </div>
+
+      <div class="fiche-note"><strong>À retenir —</strong> Théorème → calculer une longueur, ou prouver que ce n’est <strong>pas</strong> parallèle (résultats différents, ≠). Réciproque → prouver que c’<strong>est</strong> parallèle (résultats égaux, =). Toujours en valeur exacte et dans la même unité.</div>
+    `
+  }
+
+  /* AJOUTE TES CHAPITRES ICI, ex :
+  'les-nombres-relatifs':{ fiche:'...', points:['...'], qcm:[ {q:'...',options:['...','...'],answer:0} ] },
+  */
+};
+
+/* ============================================================
+   4) NORMALISATION (id, couleur héritée, parent, compteurs)
+   ============================================================ */
+let UID=0; const REG={};
+function slug(s){ return s.toLowerCase()
+  .normalize('NFD').replace(/[̀-ͯ]/g,'')
+  .replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60); }
+
+function normalize(node, color, parent){
+  node.uid = UID++; REG[node.uid]=node; node.parent=parent;
+  node.color = node.color || color;
+  if(!node._id) node._id = slug(node.title||'home');
+  if(node.children){ node.children.forEach(c=>normalize(c, node.color, node)); }
+  else if(node.groups){
+    node.groups.forEach(g=>g.items.forEach(it=>{
+      it.isChapter=true; it._group=g.title; normalize(it, node.color, node);
+    }));
+  }
+}
+normalize(TREE, 'lavender', null);
+
+/* compte les chapitres d'un nœud */
+function countChapters(node){
+  if(node.isChapter) return 1;
+  if(node.groups) return node.groups.reduce((n,g)=>n+g.items.length,0);
+  if(node.children) return node.children.reduce((n,c)=>n+countChapters(c),0);
+  return 0;
+}
+
+/* ============================================================
+   5) NAVIGATION (pile + fil d'Ariane + bouton retour)
+   ============================================================ */
+let stack=[TREE];
+const view=document.getElementById('view');
+const crumbsEl=document.getElementById('crumbs');
+const backBtn=document.getElementById('backBtn');
+const homeBtn=document.getElementById('homeBtn');
+const cur=()=>stack[stack.length-1];
+
+function go(node){ stack.push(node); render('fwd'); }
+function back(){ if(stack.length>1){ stack.pop(); render('back'); } }
+function toIndex(i){ if(i<stack.length-1){ stack.length=i+1; render('back'); } }
+backBtn.onclick=back;
+homeBtn.onclick=()=>{ stack.length=1; render('back'); };
+
+/* clic délégué sur les cartes */
+view.addEventListener('click', e=>{
+  const card=e.target.closest('[data-uid]');
+  if(card){ const n=REG[card.dataset.uid]; if(n) go(n); return; }
+  const pdf=e.target.closest('a[data-pdf]');
+  if(pdf){ e.preventDefault(); openPdf(pdf.dataset.pdf, pdf.dataset.label); return; }
+  const opt=e.target.closest('.opt'); if(opt) answerQcm(opt);
+});
+/* fil d'Ariane délégué */
+crumbsEl.addEventListener('click', e=>{
+  const b=e.target.closest('button[data-i]'); if(b) toIndex(+b.dataset.i);
+});
+
+function render(dir){
+  const node=cur();
+  if(node.isChapter) view.innerHTML=viewChapter(node);
+  else if(node.children) view.innerHTML=viewHub(node);
+  else if(node.groups) view.innerHTML=viewThemed(node);
+
+  // animation d'entrée
+  view.classList.remove('anim-fwd','anim-back'); void view.offsetWidth;
+  view.classList.add(dir==='back'?'anim-back':'anim-fwd');
+
+  // chrome : retour / accueil / fil d'Ariane
+  backBtn.classList.toggle('hidden', stack.length<2);
+  homeBtn.classList.toggle('hidden', stack.length<3);
+  renderCrumbs();
+  window.scrollTo({top:0, behavior:'smooth'});
+  view.focus({preventScroll:true});
+}
+
+function renderCrumbs(){
+  if(stack.length<2){ crumbsEl.innerHTML=''; return; }
+  crumbsEl.innerHTML = stack.map((n,i)=>{
+    const here=i===stack.length-1;
+    const label = i===0 ? 'Accueil' : n.title;
+    const btn='<button data-i="'+i+'" class="'+(here?'here':'')+'"'+(here?' aria-current="page"':'')+'>'+esc(label)+'</button>';
+    return i===0 ? btn : '<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'+btn;
+  }).join('');
+}
+
+/* ============================================================
+   6) VUES
+   ============================================================ */
+function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* -- Accueil / hub de sous-matières -- */
+function viewHub(node){
+  const isHome = node.id==='home';
+  const head = isHome
+    ? hero('spark','Mes Révisions', 'Choisis une matière pour commencer, '+(esc('puis explore chaque chapitre.')))
+    : hero(node.icon, node.title, node.tagline);
+  const cards = node.children.map((c,i)=>{
+    const sub = c.children ? c.children.length+' sous-matières'
+                           : countChapters(c)+' chapitres';
+    return cardHTML(c, c.tagline||'', sub, i);
+  }).join('');
+  const cls = node.children.length<=3 ? 'grid three' : 'grid';
+  return head + '<div class="'+cls+'">'+cards+'</div>';
+}
+
+/* -- Matière découpée en thèmes -> chapitres -- */
+function viewThemed(node){
+  const head = hero(node.icon, node.title, countChapters(node)+' chapitres · '+ (node.tagline||''));
+  const secs = node.groups.map((g,gi)=>{
+    const cards = g.items.map((it,i)=> cardHTML(it,'', 'Réviser ce chapitre', i, 'pencil')).join('');
+    return '<section class="theme-sec" data-color="'+node.color+'">'
+      + '<div class="theme-head"><div class="num">'+(gi+1)+'</div><h2>'+esc(g.title)+'</h2><div class="line"></div></div>'
+      + '<div class="grid">'+cards+'</div></section>';
+  }).join('');
+  return head + secs;
+}
+
+/* -- Page chapitre : emplacements de révision -- */
+function viewChapter(node){
+  const c = CONTENU[node._id] || {};
+  const head = hero('pencil', node.title, node.parent ? node.parent.title : '');
+  const ctx = node._group ? '<span class="chip" data-color="'+node.color+'">'+svg('compass')+esc(node._group)+'</span>' : '';
+
+  // Fiche de cours : pleine largeur (contenu principal, HTML mis en forme)
+  const fiche = module('doc','Fiche de cours','L’essentiel à connaître',
+    c.fiche ? '<div class="fiche-content">'+c.fiche+'</div>' : empty('Ajoute ici le résumé du cours.'), 'module-wide');
+
+  // Points clés : liste « à retenir » et/ou glossaire de vocabulaire (terme + définition)
+  const ptParts = [];
+  if(c.points) ptParts.push('<ul class="keylist">'+c.points.map(p=>'<li><span class="dot">'+svg('check',2.4)+'</span>'+esc(p)+'</li>').join('')+'</ul>');
+  if(c.vocab) ptParts.push('<dl class="glossary">'+c.vocab.map(v=>'<div class="gloss"><dt>'+esc(v.t)+'</dt><dd>'+esc(v.d)+'</dd></div>').join('')+'</dl>');
+  const points = module('star','Points clés','À retenir absolument',
+    ptParts.length ? ptParts.join('') : empty('Liste les notions et définitions importantes.'),
+    c.vocab ? 'module-wide' : '');
+
+  const mods = [
+    module('help','QCM','Teste tes connaissances',
+      c.qcm ? qcmHTML(c.qcm) : empty('Ajoute des questions à choix multiples.')),
+    module('cards','Flashcards','Réviser le vocabulaire',
+      empty('Crée des cartes recto / verso (mot → définition).')),
+    module('pencil','Exercices','S’entraîner',
+      c.exos ? c.exos : empty('Ajoute des exercices ou des liens d’entraînement.')),
+    module('attach','Doc supp','Documents complémentaires',
+      c.docs ? docsHTML(c.docs) : empty('Ajoute des documents complémentaires (liens, images, PDF…).')),
+  ].join('');
+
+  const hint = '<p class="keyhint">Pour ajouter du contenu à ce chapitre, utilise la clé <code>'+esc(node._id)+'</code> dans l’objet <code>CONTENU</code>.</p>';
+  return head + ctx + '<div class="modules" data-color="'+node.color+'">'+ fiche + points + mods +'</div>' + hint;
+}
+
+/* ---------- briques réutilisables ---------- */
+function hero(icon,title,sub){
+  return '<div class="hero" data-color="'+cur().color+'">'
+    + '<div class="hicon">'+svg(icon)+'</div>'
+    + '<div><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></div>';
+}
+function cardHTML(node, sub, foot, i, badgeIcon){
+  const icon = node.icon || badgeIcon || 'doc';
+  const subHTML = sub ? '<div class="csub">'+esc(sub)+'</div>' : '';
+  return '<button class="card" data-color="'+node.color+'" data-uid="'+node.uid+'" style="animation-delay:'+(i*55)+'ms" aria-label="Ouvrir : '+esc(node.title)+'">'
+    + '<div class="cbadge">'+svg(icon)+'</div>'
+    + '<div><div class="ctitle">'+esc(node.title)+'</div>'+subHTML+'</div>'
+    + '<div class="cfoot">'+esc(foot)+'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>'
+    + '</button>';
+}
+function module(icon,title,tag,body,cls){
+  return '<div class="module '+(cls||'')+'"><div class="mhead"><div class="mico">'+svg(icon)+'</div>'
+    + '<div><h3>'+esc(title)+'</h3><div class="mtag">'+esc(tag)+'</div></div></div>'+body+'</div>';
+}
+function empty(txt){
+  return '<div class="empty"><div class="plus">'+svg('plus',2.4)+'</div>'+esc(txt)+'<br><b>Contenu à venir</b></div>';
+}
+/* Doc supp : soit du HTML, soit une liste de liens { label, href, note } */
+function docsHTML(docs){
+  if(typeof docs === 'string') return '<div class="fiche-content">'+docs+'</div>';
+  return '<ul class="doclist">'+docs.map(function(d){
+    var attr = d.pdf ? 'href="#" data-pdf="'+esc(d.pdf)+'" data-label="'+esc(d.label||'Document')+'"' : 'href="'+esc(d.href||'#')+'" target="_blank" rel="noopener noreferrer"';
+    return '<li><a '+attr+'>'
+      + '<span class="dico">'+svg('attach')+'</span>'
+      + '<span class="dtxt">'+esc(d.label||d.href)+(d.note?'<em>'+esc(d.note)+'</em>':'')+'</span>'
+      + '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></li>';
+  }).join('')+'</ul>';
+}
+
+/* ---------- QCM interactif ---------- */
+function qcmHTML(qs){
+  const body = qs.map((q,qi)=>{
+    const opts = q.options.map((o,oi)=>
+      '<button class="opt" data-q="'+qi+'" data-ok="'+(oi===q.answer?1:0)+'">'
+      + '<span class="mk">'+svg('check',3)+'</span>'+esc(o)+'</button>').join('');
+    return '<div class="qcm-q" data-q="'+qi+'"><div class="q"><span class="qn">'+(qi+1)+'.</span> '+esc(q.q)+'</div><div class="opts">'+opts+'</div></div>';
+  }).join('');
+  return '<div class="qcm" data-total="'+qs.length+'" data-done="0" data-score="0">'+body
+    + '<div class="qcm-score">'+svg('spark')+'<span class="sc"></span></div></div>';
+}
+function answerQcm(opt){
+  if(opt.disabled) return;
+  const wrap=opt.closest('.qcm'); const q=opt.closest('.qcm-q');
+  q.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(+b.dataset.ok) b.classList.add('good'); });
+  if(!+opt.dataset.ok) opt.classList.add('bad');
+  let done=+wrap.dataset.done+1, score=+wrap.dataset.score+(+opt.dataset.ok);
+  wrap.dataset.done=done; wrap.dataset.score=score;
+  const total=+wrap.dataset.total;
+  if(done===total){
+    const box=wrap.querySelector('.qcm-score');
+    box.classList.add('show'); box.querySelector('.sc').textContent='Score : '+score+' / '+total;
+  }
+}
+
+/* go ! */
+render('fwd');
+</script>
+<script>
+/* Hors-ligne : enregistre le service worker (ignoré si ouvert en local file://) */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
